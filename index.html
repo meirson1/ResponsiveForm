@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <button class="close-btn" aria-label="סגור">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <header class="form-header">
+            <h1>חשמלית משפחתית <br> מחכה לכם באולמות התצוגה</h1>
+            <p>השאירו פרטים ונעשה את זה EASY</p>
+            <div class="legal-text">*כל השדות המסומנים ב-* הנם חובה</div>
+        </header>
+
+        <form id="leadForm" novalidate>
+            <div class="form-group">
+                <input type="text" id="fullName" name="fullName" placeholder=" " required>
+                <label for="fullName">שם מלא*</label>
+                <span class="error-message">נא להזין שם מלא</span>
+            </div>
+
+            <div class="form-group">
+                <input type="tel" id="phone" name="phone" placeholder=" " required pattern="^05\d{8}$">
+                <label for="phone">נייד*</label>
+                <span class="error-message">נא להזין מספר נייד תקין</span>
+            </div>
+
+            <div class="form-group">
+                <div class="select-wrapper">
+                    <select id="showroom" name="showroom">
+                        <option value="" disabled selected hidden></option>
+                        <option value="tlv">תל אביב</option>
+                        <option value="nof_galil">נוף גליל</option>
+                        <option value="rishon_lezion">ראשון לציון</option>
+                        <option value="tveria">טבריה</option>
+                        <option value="raanana">רעננה</option>
+                        <option value="holon">חולון</option>
+                        <option value="haifa">חיפה</option>
+                        <option value="ashdod">אשדוד</option>
+                        <option value="jerusalem">ירושלים</option>
+                    </select>
+                    <label for="showroom">אולם תצוגה</label>
+                    <span class="chevron-down">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder=" " required>
+                <label for="email">מייל*</label>
+                <span class="error-message">נא להזין כתובת מייל תקינה</span>
+            </div>
+
+            <div class="form-checkbox">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="marketing" name="marketing">
+                    <span class="checkmark"></span>
+                    <span class="checkbox-text">
+                        מאשר קבלת דיוור ותוכן שיווקי ופרסומי מהחברה ו/או מי מטעמה
+                        באמצעות sms, ווצאפ, דואר אלקטרוני, חיוג אוטומטי. רשימת
+                        החברות המפורטות במדיניות פרטיות של האתר
+                    </span>
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">חזרו אלי טלפונית</button>
+                <button type="button" class="btn btn-outline">למינוי חודשי אונליין</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="successOverlay" class="success-overlay hidden">
+        <button class="close-btn" id="closeSuccess" aria-label="סגור">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="success-content">
+            <h2>תודה! קיבלנו את פרטיך</h2>
+            <p>נציג יחזור אליך בהקדם</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fas fa-globe"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
